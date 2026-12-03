@@ -34,21 +34,23 @@ import mohamed.mgd.googlesignupexample.ui.theme.Shapes
 @Composable
 fun GoogleButton(
     text: String,
+    modifier: Modifier = Modifier,
     loadingText: String = stringResource(R.string.creating_account),
     icon: Painter = painterResource(R.drawable.ic_google_logo),
     shape: Shape = Shapes.medium,
     border: BorderStroke = BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.secondary),
     color: Color = MaterialTheme.colorScheme.surface,
     progressIndicatorColor: Color = MaterialTheme.colorScheme.primary,
-    onClick: (() -> Unit)? = null // Non-nullable with default empty lambda
+    onClick: (() -> Unit)? = null
 ) {
     var clicked by remember { mutableStateOf(false) }
     Surface(
-        modifier = Modifier,
+        modifier = modifier,
         onClick = {
             clicked = !clicked
             onClick?.invoke()
         },
+        enabled = !clicked,
         shape = shape,
         border = border,
         color = color
