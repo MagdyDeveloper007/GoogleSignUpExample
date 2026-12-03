@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">GoogleSignUpExample</string>
+    <string name="sign_up_with_google">Sign Up with Google</string>
+    <string name="creating_account">Creating Account...</string>
 </resources>
